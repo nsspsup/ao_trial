@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv2json"
+version = "0.1.0"
+description = "Convert a CSV file to JSON"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+csv2json = "csv2json:main"
+
+[tool.setuptools]
+py-modules = ["csv2json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
