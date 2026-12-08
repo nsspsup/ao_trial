@@ -14,7 +14,8 @@ def read_csv(path):
     """
     # utf-8-sig also accepts plain UTF-8, and drops the BOM Excel adds.
     with open(path, newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
+        # strict: otherwise an unclosed quote silently swallows the next rows.
+        reader = csv.DictReader(f, strict=True)
         rows = []
         for row in reader:
             if None in row:

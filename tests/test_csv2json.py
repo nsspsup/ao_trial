@@ -77,3 +77,12 @@ def test_row_longer_than_header_is_an_error(tmp_path, capsys):
     path.write_text("a,b\n1,2,3\n")
     assert main([str(path)]) == 1
     assert "line 2: more fields than the header" in capsys.readouterr().err
+
+
+def test_unterminated_quote_is_an_error(tmp_path, capsys):
+    path = tmp_path / "quote.csv"
+    path.write_text('id,name\n1,"Alice\n2,Bob\n')
+    target = tmp_path / "out.json"
+    assert main([str(path), "--output", str(target)]) == 1
+    assert "quote.csv: unexpected end of data" in capsys.readouterr().err
+    assert not target.exists()

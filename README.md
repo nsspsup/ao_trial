@@ -15,7 +15,7 @@ python3 csv2json.py data.csv --output data.json   # write to a file
 
 - Input is read as UTF-8, and all values stay strings.
 - An empty file gives `[]`; fields missing from a short row become `null`.
-- A missing file, or a row with more fields than the header, prints an error to
-  stderr and exits with status 1.
+- A missing file, malformed quoting (such as an unclosed quote), or a row with
+  more fields than the header prints an error to stderr and exits with status 1.
 
 Run the tests with `pip install pytest` and then `python3 -m pytest`.
