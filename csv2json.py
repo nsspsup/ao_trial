@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import os
 import sys
 
 
@@ -54,6 +55,11 @@ def main(argv=None):
         rows = read_csv(args.input)
         text = json.dumps(rows, indent=args.indent, ensure_ascii=False) + "\n"
         if args.output:
+            # samefile also catches symlinks and hard links to the input.
+            if os.path.exists(args.output) and os.path.samefile(
+                args.input, args.output
+            ):
+                raise ValueError("output is the same file as the input")
             with open(args.output, "w", encoding="utf-8") as f:
                 f.write(text)
         else:

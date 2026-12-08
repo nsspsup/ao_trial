@@ -1,4 +1,5 @@
 import json
+import os
 
 import pytest
 
@@ -86,3 +87,23 @@ def test_unterminated_quote_is_an_error(tmp_path, capsys):
     assert main([str(path), "--output", str(target)]) == 1
     assert "quote.csv: unexpected end of data" in capsys.readouterr().err
     assert not target.exists()
+
+
+@pytest.mark.parametrize("link", [None, os.symlink, os.link])
+def test_output_must_not_be_the_input(people, tmp_path, capsys, link):
+    before = people.read_bytes()
+    if link:
+        target = tmp_path / "link.json"
+        link(people, target)
+    else:
+        target = f"{tmp_path}/./people.csv"
+    assert main([str(people), "--output", str(target)]) == 1
+    assert "output is the same file as the input" in capsys.readouterr().err
+    assert people.read_bytes() == before
+
+
+def test_existing_output_is_overwritten(people, tmp_path):
+    target = tmp_path / "out.json"
+    target.write_text("old")
+    assert main([str(people), "--output", str(target)]) == 0
+    assert json.loads(target.read_text(encoding="utf-8")) == ROWS
